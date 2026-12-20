@@ -3,24 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Decision Hub | Multi-Criteria Decision-Making &amp; Soft Decision-Making Platform</title>
-    
-    <!-- Fonts & Icons -->
+    <title>Decision Hub | MCDM, Fuzzy MCDM &amp; Soft Decision-Making in the Browser</title>
+    <meta name="description" content="Open, client-side platform to run classical MCDM (AHP, TOPSIS, VIKOR), fuzzy MCDM (Fuzzy AHP, Fuzzy TOPSIS), more than 100 fpfs-matrix soft decision-making methods and the DELPHI-AHP-PEM hybrid model. No data leaves your browser.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- KaTeX LaTeX Engine -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
-    <!-- Paralel CSS -->
-    <link rel="stylesheet" href="decision-hub-style.css">
+    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="decision-hub.css?v=2">
 </head>
-<body>
-
+<body class="dh-body">
     <canvas id="quantum-circuit-canvas"></canvas>
 
     <header>
@@ -30,361 +27,133 @@
                 <span>Decision Hub</span>
             </a>
             <ul class="nav-links">
-                <li><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Homepage</a></li>
-                <li><a href="https://github.com/sametmemis" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Repositories</a></li>
+                <li><a href="#dh-workspace"><i class="fa-solid fa-sliders"></i> Workspace</a></li>
+                <li><a href="#dh-guide"><i class="fa-regular fa-circle-question"></i> Guide</a></li>
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> Homepage</a></li>
+                <li><a href="https://github.com/sametmemis" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></li>
             </ul>
         </div>
     </header>
 
-    <div class="main-content">
-        
-        <!-- Platform Hero Card -->
-        <section class="glass-card hub-hero">
-            <div class="role-badge-tag"><i class="fa-solid fa-brain-circuit"></i> Zero-Server Client-Side Engine</div>
-            <h1 class="hub-main-title">Multi-Criteria Decision-Making &amp; Soft Decision-Making Platform</h1>
-            <p class="hub-subtitle">
-                An open-access platform designed for researchers, social scientists, and systems engineers. Execute classical MCDM algorithms, evaluate fuzzy environments, and benchmark with <strong>fpfs-matrix soft decision-making models</strong> directly in your browser.
-            </p>
+    <main class="dh-shell">
+        <!-- Hero -->
+        <section class="dh-hero">
+            <div class="dh-hero-text">
+                <span class="dh-eyebrow"><i class="fa-solid fa-shield-halved"></i> Runs entirely in your browser &middot; nothing is uploaded or stored</span>
+                <h1>Decision Hub</h1>
+                <p>An open workspace for decision-making research. Run classical and fuzzy MCDM methods, more than a hundred
+                    <strong>fpfs-matrix soft decision-making</strong> algorithms ported line by line from their published MATLAB codes,
+                    and the <strong>DELPHI-AHP-PEM</strong> hybrid model.</p>
+                <div class="dh-hero-stats" id="dh-stats"></div>
+            </div>
+            <ol class="dh-steps" id="dh-guide">
+                <li><span>1</span><div><strong>Choose a method</strong><small>Search the catalogue on the left.</small></div></li>
+                <li><span>2</span><div><strong>Enter or paste data</strong><small>Type, paste from Excel, or load an example.</small></div></li>
+                <li><span>3</span><div><strong>Compute &amp; cite</strong><small>Get the ranking, export CSV, copy the BibTeX.</small></div></li>
+            </ol>
         </section>
 
-        <!-- Method Selector Card -->
-        <section class="glass-card">
-            <div class="section-header">
-                <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> 1. Select Decision Method</h2>
-            </div>
-            
-            <div class="algorithm-selector-grid four-col-grid">
-                
-                <!-- Group 1: Classical MCDM -->
-                <div class="selector-group">
-                    <span class="group-label">Classical MCDM</span>
-                    
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="AHP" checked onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>Analytic Hierarchy Process (AHP)</strong>
-                            <p>Saaty pairwise comparisons, priority vector &amp; CR consistency check</p>
-                            <span class="status-pill status-ongoing">Active</span>
-                        </div>
-                    </label>
-
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="TOPSIS" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>TOPSIS</strong>
-                            <p>Vector normalization, PIS/NIS distances &amp; relative closeness \(C_i\)</p>
-                            <span class="status-pill status-ongoing">Active</span>
-                        </div>
-                    </label>
-
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="VIKOR" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>VIKOR</strong>
-                            <p>Compromise ranking multicriteria optimization based on \(L_p\)-metric</p>
-                            <span class="status-pill status-completed">Upcoming</span>
-                        </div>
-                    </label>
+        <div class="dh-layout" id="dh-workspace">
+            <!-- Catalogue -->
+            <aside class="dh-catalog" id="dh-catalog">
+                <div class="dh-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="dh-search" placeholder="Search methods (e.g. PEM, TOPSIS, EMO18o)" autocomplete="off">
                 </div>
+                <div class="dh-family-tabs" id="dh-family-tabs" role="tablist"></div>
+                <nav class="dh-method-list" id="dh-method-list" aria-label="Methods"></nav>
+            </aside>
 
-                <!-- Group 2: Fuzzy MCDM -->
-                <div class="selector-group">
-                    <span class="group-label">Fuzzy MCDM</span>
-                    
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="FAHP" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>Fuzzy AHP (Extent Analysis)</strong>
-                            <p>Chang triangular fuzzy numbers (TFN: \(l, m, u\)) pairwise model</p>
-                            <span class="status-pill status-completed">Upcoming</span>
-                        </div>
-                    </label>
+            <!-- Workspace -->
+            <section class="dh-main">
+                <article class="dh-card dh-method-head" id="dh-method-head"></article>
 
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="FTOPSIS" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>Fuzzy TOPSIS</strong>
-                            <p>Fuzzy positive/negative ideal distance evaluation under uncertainty</p>
-                            <span class="status-pill status-completed">Upcoming</span>
-                        </div>
-                    </label>
-                </div>
+                <details class="dh-card dh-model" id="dh-model" open>
+                    <summary><i class="fa-solid fa-square-root-variable"></i> Mathematical model <i class="fa-solid fa-chevron-down dh-sum-icon"></i></summary>
+                    <div class="dh-model-body" id="dh-model-body"></div>
+                </details>
 
-				<!-- Group 3: Soft Decision Making (Custom Styled Comboboxes) -->
-                <div class="selector-group sdm-group">
-                    <span class="group-label">Soft Decision Making</span>
-                    
-                    <!-- Sub-category 1: fpfs-matrices-based -->
-                    <div class="sdm-subgroup-header">
-                        <i class="fa-solid fa-layer-group"></i> fpfs-matrices-based
-                    </div>
-
-                    <div class="custom-combobox" id="combo-fpfs">
-                        <div class="combo-trigger" onclick="toggleCombobox('combo-fpfs')">
-                            <span class="combo-selected-title" id="fpfs-selected-label">sMBR01</span>
-                            <span class="status-pill status-ongoing" id="fpfs-selected-badge">Active</span>
-                            <i class="fa-solid fa-chevron-down combo-arrow"></i>
-                        </div>
-                        <div class="combo-dropdown">
-                            <div class="combo-item active-item" onclick="selectFPFSModel('sMBR01', 'Active')">
-                                <span class="ci-name">sMBR01</span>
-                                <span class="status-pill status-ongoing">Active</span>
-                            </div>
-                            <div class="combo-item" onclick="selectFPFSModel('PEM', 'Active')">
-                                <span class="ci-name">PEM</span>
-                                <span class="status-pill status-ongoing">Active</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('MBR01')">
-                                <span class="ci-name">MBR01</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('MRB02')">
-                                <span class="ci-name">MRB02</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CCE10')">
-                                <span class="ci-name">CCE10</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CCE11')">
-                                <span class="ci-name">CCE11</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CD12')">
-                                <span class="ci-name">CD12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CD12_2')">
-                                <span class="ci-name">CD12_2</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CE10')">
-                                <span class="ci-name">CE10</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('CE12')">
-                                <span class="ci-name">CE12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('DB12')">
-                                <span class="ci-name">DB12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('E15')">
-                                <span class="ci-name">E15</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('EK15')">
-                                <span class="ci-name">EK15</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('KKT13')">
-                                <span class="ci-name">KKT13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('RM13')">
-                                <span class="ci-name">RM13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('VR13')">
-                                <span class="ci-name">VR13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('ZZ16')">
-                                <span class="ci-name">ZZ16</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('ZZ16_2')">
-                                <span class="ci-name">ZZ16_2</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
+                <article class="dh-card" id="dh-data-card">
+                    <div class="dh-card-title">
+                        <h2><i class="fa-solid fa-table-cells"></i> Data</h2>
+                        <div class="dh-toolbar">
+                            <button class="dh-btn ghost" data-act="example"><i class="fa-solid fa-flask"></i> Example</button>
+                            <button class="dh-btn ghost" data-act="random"><i class="fa-solid fa-shuffle"></i> Random</button>
+                            <button class="dh-btn ghost" data-act="clear"><i class="fa-solid fa-eraser"></i> Clear</button>
+                            <button class="dh-btn ghost" data-act="paste"><i class="fa-solid fa-paste"></i> Paste / import</button>
+                            <button class="dh-btn ghost" data-act="export"><i class="fa-solid fa-file-export"></i> Save input</button>
                         </div>
                     </div>
-
-                    <!-- Sub-category 2: ifpifs-matrices-based -->
-                    <div class="sdm-subgroup-header" style="margin-top: 0.8rem;">
-                        <i class="fa-solid fa-diagram-project"></i> ifpifs-matrices-based
+                    <div class="dh-dims" id="dh-dims"></div>
+                    <div class="dh-tabs" id="dh-mtabs"></div>
+                    <div class="dh-hint" id="dh-hint"></div>
+                    <div class="dh-table-wrap" id="dh-table-wrap"></div>
+                    <div class="dh-params" id="dh-params"></div>
+                    <div class="dh-compute-bar">
+                        <div class="dh-msg" id="dh-msg" role="status" aria-live="polite"></div>
+                        <button class="dh-btn ghost" id="dh-compare-btn"><i class="fa-solid fa-code-compare"></i> Compare methods in this group</button>
+                        <button class="dh-btn primary" id="dh-compute"><i class="fa-solid fa-play"></i> Compute</button>
                     </div>
+                </article>
 
-                    <div class="custom-combobox" id="combo-ifpifs">
-                        <div class="combo-trigger" onclick="toggleCombobox('combo-ifpifs')">
-                            <span class="combo-selected-title" id="ifpifs-selected-label">isMBR01</span>
-                            <span class="status-pill status-completed" id="ifpifs-selected-badge">Upcoming</span>
-                            <i class="fa-solid fa-chevron-down combo-arrow"></i>
-                        </div>
-                        <div class="combo-dropdown">
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('isMBR01')">
-                                <span class="ci-name">isMBR01</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iPEM')">
-                                <span class="ci-name">iPEM</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iMBR01')">
-                                <span class="ci-name">iMBR01</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iMRB02')">
-                                <span class="ci-name">iMRB02</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCCE10')">
-                                <span class="ci-name">iCCE10</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCCE11')">
-                                <span class="ci-name">iCCE11</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCD12')">
-                                <span class="ci-name">iCD12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCD12_2')">
-                                <span class="ci-name">iCD12_2</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCE10')">
-                                <span class="ci-name">iCE10</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iCE12')">
-                                <span class="ci-name">iCE12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iDB12')">
-                                <span class="ci-name">iDB12</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iE15')">
-                                <span class="ci-name">iE15</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iEK15')">
-                                <span class="ci-name">iEK15</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iKKT13')">
-                                <span class="ci-name">iKKT13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iRM13')">
-                                <span class="ci-name">iRM13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iVR13')">
-                                <span class="ci-name">iVR13</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iZZ16')">
-                                <span class="ci-name">iZZ16</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                            <div class="combo-item upcoming-item" onclick="selectUpcomingModel('iZZ16_2')">
-                                <span class="ci-name">iZZ16_2</span>
-                                <span class="status-pill status-completed">Upcoming</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <article class="dh-card dh-results" id="dh-results" hidden></article>
+                <article class="dh-card dh-results" id="dh-compare" hidden></article>
+            </section>
+        </div>
 
-                <!-- Group 4: Hybrid Decision Models -->
-                <div class="selector-group">
-                    <span class="group-label">Hybrid Decision Models</span>
-
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="DELPHI-AHP-PEM" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>DELPHI-AHP-PEM</strong>
-                            <p>Delphi consensus, AHP criteria weight extraction &amp; Picture Fuzzy PEM</p>
-                            <span class="status-pill status-submitted">Upcoming</span>
-                        </div>
-                    </label>
-
-                    <label class="algo-option">
-                        <input type="radio" name="selected-algo" value="IDOCRIW-SDM" onchange="handleSingleAlgoChange(this)">
-                        <div class="algo-card-inner">
-                            <strong>IDOCRIW-SDM</strong>
-                            <p>Integrated determination of objective criteria weights combined with soft decision-making</p>
-                            <span class="status-pill status-submitted">Upcoming</span>
-                        </div>
-                    </label>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Workspace & Matrix Calculator Card -->
-        <section class="glass-card">
-            <div class="workspace-header">
+        <section class="dh-card dh-about">
+            <h2><i class="fa-solid fa-circle-info"></i> About the implementations</h2>
+            <div class="dh-about-grid">
                 <div>
-                    <h2 class="section-title" id="active-algo-title"><i class="fa-solid fa-sliders"></i> sMBR01 Configuration</h2>
-                    <p class="section-desc" id="active-algo-desc">Enter parameter weights \(a(1,:)\) and candidate evaluations \(a(2:m,:)\) in \([0,1]\).</p>
+                    <h3>Faithful to the published codes</h3>
+                    <p>Every soft decision-making method is a line-by-line JavaScript port of the MATLAB code released with its configuration paper.
+                        Where the reference code behaves in a particular way (for example, KM11 uses the first \(|R|\) parameters, or HG13 always rewards every tied alternative),
+                        the web version does the same so that the numbers coincide with the papers. A MATLAB script that re-runs all methods and compares the outputs is
+                        distributed with the site (<code>tools/verify_decision_hub.m</code>).</p>
                 </div>
-                <div class="citation-badge" id="algo-citation">
-                    Enginoğlu, S., Memiş, S., 2018. Int. J. Latest Eng. Res. Appl., 3(9), 1-9.
+                <div>
+                    <h3>fpfs-matrix notation</h3>
+                    <p>An fpfs-matrix \([a_{ij}]\) has \(m\) rows and \(n\) columns. Row \(0\) holds the parameter membership degrees \(a_{0j}=\mu(x_j)\);
+                        rows \(1,\dots,m-1\) hold the alternatives' degrees \(a_{ij}=\alpha(\mu(x_j)x_j)(u_i)\). All entries lie in \([0,1]\).
+                        Results report the score \(s_i\), the decision value \(dm_i\) and the optimal alternative(s).</p>
                 </div>
-            </div>
-
-            <!-- Dimension Controls -->
-            <div class="dss-controls-bar">
-                <div class="dss-input-group" id="dim-alt-wrap">
-                    <label id="lbl-alt">Alternatives (\(m-1\)):</label>
-                    <input type="number" id="hub-num-alt" min="2" max="15" value="4">
-                </div>
-                <div class="dss-input-group" id="dim-crit-wrap">
-                    <label id="lbl-crit">Criteria (\(n\)):</label>
-                    <input type="number" id="hub-num-crit" min="1" max="12" value="3">
-                </div>
-                <button type="button" class="tech-pill active-pill-btn" onclick="generateInputMatrix()">
-                    <i class="fa-solid fa-table-cells"></i> Build Matrix
-                </button>
-                <button type="button" class="tech-pill" onclick="fillRandomData()">
-                    <i class="fa-solid fa-shuffle"></i> Random Data
-                </button>
-                <button type="button" class="dss-launch-btn calculate-btn" onclick="executeAlgorithm()">
-                    <i class="fa-solid fa-play"></i> Compute Model
-                </button>
-            </div>
-
-            <!-- Spreadsheet Grid -->
-            <div class="dss-table-wrapper">
-                <table id="hub-data-table" class="dss-matrix-table"></table>
-            </div>
-
-            <!-- Results Output -->
-            <div id="hub-results-panel" class="results-panel" style="display: none;">
-                <div class="result-top-banner">
-                    <div class="winner-box">
-                        <i class="fa-solid fa-trophy trophy-icon"></i>
-                        <div>
-                            <span class="winner-label">Optimal Evaluation</span>
-                            <h3 id="hub-winner-name">Alternative u1</h3>
-                        </div>
-                    </div>
-                    <button class="tech-pill" onclick="copyCitation()">
-                        <i class="fa-regular fa-copy"></i> Copy Citation (BibTeX)
-                    </button>
-                </div>
-
-                <div class="dss-table-wrapper">
-                    <table class="dss-result-table">
-                        <thead id="results-thead"></thead>
-                        <tbody id="results-tbody"></tbody>
-                    </table>
+                <div>
+                    <h3>Privacy</h3>
+                    <p>There is no server component. Your matrices stay in this browser tab; nothing is sent, logged or kept after you close the page.
+                        Use <em>Save input</em> if you want a local JSON copy of your data.</p>
                 </div>
             </div>
         </section>
+    </main>
 
-    </div>
+    <!-- Paste / import dialog -->
+    <dialog class="dh-dialog" id="dh-dialog">
+        <form method="dialog" class="dh-dialog-inner">
+            <h3><i class="fa-solid fa-paste"></i> Paste or import data</h3>
+            <p class="dh-small" id="dh-dialog-hint"></p>
+            <textarea id="dh-paste" rows="10" spellcheck="false" placeholder="Paste cells copied from Excel / CSV here, or a JSON file saved by Decision Hub"></textarea>
+            <div class="dh-dialog-row">
+                <label class="dh-file"><i class="fa-solid fa-folder-open"></i> Open file<input type="file" id="dh-file" accept=".json,.csv,.tsv,.txt"></label>
+                <span class="dh-small" id="dh-paste-target"></span>
+            </div>
+            <div class="dh-dialog-actions">
+                <button value="cancel" class="dh-btn ghost">Cancel</button>
+                <button value="ok" class="dh-btn primary" id="dh-paste-ok"><i class="fa-solid fa-check"></i> Apply</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="dh-toast" id="dh-toast" role="status"></div>
 
     <footer>
-        <p>&copy; 2026 Dr. Samet MEMİŞ &bull; Decision Hub &bull; Back to <a href="index.html">sametmemis.com</a></p>
+        <p>&copy; 2026 Dr. Samet MEMİŞ &bull; Decision Hub &bull; <a href="index.html">Back to homepage</a></p>
     </footer>
 
-    <!-- Scripts: Canvas and Decision Hub Engine -->
     <script src="network.js"></script>
-    <script src="decision-hub-engine.js"></script>
+    <script defer src="js/dh-sdm-engine.js?v=2"></script>
+    <script defer src="js/dh-mcdm-engine.js?v=2"></script>
+    <script defer src="js/dh-registry.js?v=2"></script>
+    <script defer src="js/dh-data.js?v=2"></script>
+    <script defer src="js/dh-app.js?v=2"></script>
 </body>
 </html>

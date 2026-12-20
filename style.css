@@ -984,3 +984,25 @@ footer a { color: var(--primary); text-decoration: none; }
 .icon-btn:hover .brand-svg-exact {
     transform: scale(1.1);
 }
+/* ---------------------------------------------------------------
+   Publications generated from publications.bib (R1)
+   --------------------------------------------------------------- */
+.pub-toolbar { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.pub-search-box { position: relative; flex: 1 1 280px; }
+.pub-search-box i { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: .85rem; }
+.pub-search-box input { width: 100%; padding: .6rem .8rem .6rem 2.2rem; border: 1px solid var(--border-color); border-radius: 10px; font: inherit; font-size: .9rem; background: #fff; }
+.pub-search-box input:focus, #pub-year:focus { outline: 2px solid #bae6fd; border-color: var(--primary); }
+#pub-year { padding: .58rem .7rem; border: 1px solid var(--border-color); border-radius: 10px; font: inherit; font-size: .9rem; background: #fff; }
+.pub-bib-all { display: inline-flex; gap: .45rem; align-items: center; padding: .55rem .9rem; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; color: var(--text-title); font-weight: 700; font-size: .85rem; text-decoration: none; }
+.pub-bib-all:hover { border-color: var(--primary); color: var(--primary); }
+.pub-count { font-style: normal; font-size: .75rem; font-weight: 700; color: var(--text-muted); background: #f1f5f9; border-radius: 999px; padding: .1rem .55rem; margin-left: .4rem; }
+.pub-bib-btn { border: 1px solid var(--border-color); background: #fff; color: var(--text-muted); font: inherit; font-size: .72rem; font-weight: 700; padding: .12rem .5rem; border-radius: 6px; cursor: pointer; }
+.pub-bib-btn:hover { color: var(--primary); border-color: var(--primary); }
+.pub-status { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 10px; padding: .7rem 1rem; font-size: .88rem; margin-bottom: 1rem; }
+.pub-status code { background: #fef3c7; padding: 0 .3rem; border-radius: 4px; }
+.pub-load { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; }
+.pub-load input { display: none; }
+.pub-empty { color: var(--text-muted); padding: 1rem; }
+.pub-toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 150%); opacity: 0; background: #0f172a; color: #fff; padding: .6rem 1rem; border-radius: 10px; font-size: .88rem; font-weight: 600; transition: all .25s ease; z-index: 1000; }
+.pub-toast.show { transform: translate(-50%, 0); opacity: 1; }
+.pub-card:not([class*="border-q"]):not([class*="border-e"]):not([class*="border-s"]):not([class*="border-o"]):not([class*="border-c"]):not([class*="border-p"]):not([class*="border-a"]) .pub-index { background: #64748b; }
