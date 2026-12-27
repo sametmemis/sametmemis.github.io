@@ -1010,10 +1010,11 @@ footer a { color: var(--primary); text-decoration: none; }
 /* ---------------------------------------------------------------
    R2: ScholarlyIndex badge, Teaching section, visitor counter
    --------------------------------------------------------------- */
-.scholar-badge { margin-top: 1.1rem; }
-.scholar-badge a { display: inline-block; border-radius: 6px; font-size: .85rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: transform .2s var(--ease-out), box-shadow .2s ease; }
+.hero-topline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .65rem; margin-bottom: .5rem; }
+.hero-topline .role-badge-tag { margin-bottom: 0; }
+.scholar-badge a { display: block; border-radius: 9999px; overflow: hidden; font-size: .85rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: transform .2s var(--ease-out), box-shadow .2s ease; }
 .scholar-badge a:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.scholar-badge img { display: block; height: 28px; max-width: 100%; }
+.scholar-badge img { display: block; width: 291px; max-width: 100%; height: auto; }
 
 .lecture-card { display: grid; grid-template-columns: 340px 1fr; gap: 1.6rem; align-items: center; padding: 1rem; border: 1px solid #f1f5f9; border-radius: 10px; background: #fff; }
 .lecture-thumb { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); }
@@ -1047,6 +1048,5 @@ footer a { color: var(--primary); text-decoration: none; }
     .nav-links a { font-size: .75rem; }
 }
 @media (max-width: 960px) {
-    .scholar-badge { text-align: center; }
     .lecture-card { grid-template-columns: 1fr; }
 }
