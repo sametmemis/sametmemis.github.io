@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 </head>
 <body>
@@ -34,6 +34,7 @@
                 <li><a href="#cost-section">COST Actions</a></li>
                 <li><a href="#editorial-section">Editorial &amp; Review</a></li>
                 <li><a href="#software-section">Software</a></li>
+                <li><a href="#teaching-section">Teaching</a></li>
                 <li><a href="#education-section">Education</a></li>
                 <li><a href="#experience-section">Appointments</a></li>
                 <li><a href="#awards-section">Awards</a></li>
@@ -199,6 +200,11 @@
 					<a href="https://www.linkedin.com/in/sametmemis/" target="_blank" rel="noopener" class="icon-btn linkedin" data-title="LinkedIn">
 						<i class="fa-brands fa-linkedin"></i>
 					</a>
+				</div>
+
+				<!-- ScholarlyIndex 2026 badge (Top 1%) -->
+				<div class="scholar-badge">
+					<a href="https://scholarlyindex.com/scholar/SI-d0827d4b37aa7a08" target="_blank" rel="noopener"><img src="https://scholarlyindex.com/badge/SI-d0827d4b37aa7a08.svg" alt="ScholarlyIndex 2026 — Samet Memiş" /></a>
 				</div>
 				
 				
@@ -904,7 +910,50 @@
             </div>
         </section>
 
-        <!-- 6. Education Section -->
+        <!-- 6. Teaching Section -->
+        <!-- To add a lecture: put its HTML file in the "dersler" folder and copy one .lecture-card block below. -->
+        <section id="teaching-section" class="scroll-target">
+            <div class="accordion-item active">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fa-solid fa-chalkboard-user"></i> Teaching &amp; Interactive Lectures</span>
+                    <i class="fa-solid fa-chevron-down acc-icon"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="line-list">
+                        <!-- Matematik I, Week 15 -->
+                        <article class="lecture-card">
+                            <a href="dersler/matematik-1-hafta-15.html" target="_blank" rel="noopener" class="lecture-thumb" aria-label="Open the Matematik I, Week 15 interactive lecture">
+                                <img src="dersler/matematik-1-hafta-15.jpg" width="640" height="360" alt="Opening screen of the Matematik I, Week 15 interactive lecture">
+                            </a>
+                            <div class="lecture-body">
+                                <div class="lecture-tags">
+                                    <span class="line-code">GIM1101</span>
+                                    <span class="line-code">GMI1101</span>
+                                    <span class="line-code">DUI1102</span>
+                                    <span class="lecture-lang">In Turkish</span>
+                                </div>
+                                <h3 class="lecture-title">Matematik I (Mathematics I), Week 15: Interactive Lecture</h3>
+                                <p class="lecture-text">
+                                    The closing lecture of the course shared by three departments of the Maritime Faculty: 32 scenes that build integration step by step in the browser, with maritime examples such as hull displacement, daily fuel consumption and stopping distance after engine stop.
+                                </p>
+                                <div class="lecture-chapters">
+                                    <a href="dersler/matematik-1-hafta-15.html#arsimet" target="_blank" rel="noopener">Definite integrals</a>
+                                    <a href="dersler/matematik-1-hafta-15.html#isaret" target="_blank" rel="noopener">Applications</a>
+                                    <a href="dersler/matematik-1-hafta-15.html#paradoks" target="_blank" rel="noopener">Improper integrals</a>
+                                    <a href="dersler/matematik-1-hafta-15.html#radar" target="_blank" rel="noopener">Polar coordinates</a>
+                                </div>
+                                <a href="dersler/matematik-1-hafta-15.html" target="_blank" rel="noopener" class="hub-strip-btn lecture-open">
+                                    <span>Open the Lecture</span>
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Education Section -->
         <section id="education-section" class="scroll-target">
             <div class="accordion-item active">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
@@ -942,7 +991,7 @@
             </div>
         </section>
 
-        <!-- 7. Academic Appointments Section -->
+        <!-- 8. Academic Appointments Section -->
         <section id="experience-section" class="scroll-target">
             <div class="accordion-item active">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
@@ -998,7 +1047,7 @@
             </div>
         </section>
 
-        <!-- 8. Awards Section -->
+        <!-- 9. Awards Section -->
         <section id="awards-section" class="scroll-target">
             <div class="accordion-item active">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
@@ -1007,6 +1056,14 @@
                 </button>
                 <div class="accordion-content">
                     <div class="line-list">                    				
+						<!-- ScholarlyIndex 2026, Top 1% -->
+                        <div class="line-row">
+                            <span class="line-period">2026</span>
+                            <div class="line-content">
+                                <strong>Top 1% of Scholars Worldwide, ScholarlyIndex 2026</strong> &bull; World rank 10 of 7,869 and 1st in Türkiye in the topic Evaluation and Performance Assessment &amp; Fuzzy and Soft Set Theory; world rank 603 of 149,002 in Management Science and Operations Research (2021&ndash;2025)<br>
+                                <a href="certificates/ScholarlyIndex-2026-Certificate-Samet-Memis.pdf" target="_blank" rel="noopener" class="text-link"><i class="fa-solid fa-file-pdf"></i> Certificate (PDF)</a> &bull; <a href="https://scholarlyindex.com/scholar/SI-d0827d4b37aa7a08" target="_blank" rel="noopener" class="text-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ranking record</a>
+                            </div>
+                        </div>
 						<!-- Enstitü Birinciliği -->
                         <div class="line-row">
                             <span class="line-period">2021</span>
@@ -1041,7 +1098,7 @@
             </div>
         </section>
 
-        <!-- 9. Contact Section -->
+        <!-- 10. Contact Section -->
         <section id="contact-section" class="glass-card scroll-target">
             <div class="section-header" style="justify-content: center;">
                 <h2 class="section-title"><i class="fa-solid fa-paper-plane"></i> Contact &amp; Academic Collaboration</h2>
@@ -1072,6 +1129,7 @@
 
     <footer>
         <p>&copy; 2026 Dr. Samet MEMİŞ. Deployed securely on <a href="https://sametmemis.com">sametmemis.com</a> via GitHub Pages.</p>
+        <p class="visit-counter" id="visit-counter" title="Each browser is counted once a day" hidden><i class="fa-solid fa-users"></i> Visitors <strong id="visit-count"></strong></p>
     </footer>
 
     <!-- Direct Embedded Real PCB Motherboard, Neural Highway & Quantum Engine -->
@@ -1248,5 +1306,6 @@
         });
     </script>
     <script src="js/publications.js?v=1" defer></script>
+    <script src="js/visitor-counter.js?v=1" defer></script>
 </body>
 </html>

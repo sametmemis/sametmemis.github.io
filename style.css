@@ -1006,3 +1006,47 @@ footer a { color: var(--primary); text-decoration: none; }
 .pub-toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 150%); opacity: 0; background: #0f172a; color: #fff; padding: .6rem 1rem; border-radius: 10px; font-size: .88rem; font-weight: 600; transition: all .25s ease; z-index: 1000; }
 .pub-toast.show { transform: translate(-50%, 0); opacity: 1; }
 .pub-card:not([class*="border-q"]):not([class*="border-e"]):not([class*="border-s"]):not([class*="border-o"]):not([class*="border-c"]):not([class*="border-p"]):not([class*="border-a"]) .pub-index { background: #64748b; }
+
+/* ---------------------------------------------------------------
+   R2: ScholarlyIndex badge, Teaching section, visitor counter
+   --------------------------------------------------------------- */
+.scholar-badge { margin-top: 1.1rem; }
+.scholar-badge a { display: inline-block; border-radius: 6px; font-size: .85rem; font-weight: 700; color: var(--primary); text-decoration: none; transition: transform .2s var(--ease-out), box-shadow .2s ease; }
+.scholar-badge a:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.scholar-badge img { display: block; height: 28px; max-width: 100%; }
+
+.lecture-card { display: grid; grid-template-columns: 340px 1fr; gap: 1.6rem; align-items: center; padding: 1rem; border: 1px solid #f1f5f9; border-radius: 10px; background: #fff; }
+.lecture-thumb { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); }
+.lecture-thumb img { display: block; width: 100%; height: auto; transition: transform .35s var(--ease-out); }
+.lecture-thumb:hover img { transform: scale(1.03); }
+.lecture-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .55rem; }
+.lecture-tags .line-code { min-width: 0; }
+.lecture-lang { font-size: .78rem; font-weight: 600; color: var(--text-muted); margin-left: .3rem; }
+.lecture-title { font-size: 1.05rem; font-weight: 700; color: var(--text-title); line-height: 1.4; }
+.lecture-text { font-size: .9rem; line-height: 1.55; margin-top: .3rem; max-width: 68ch; }
+.lecture-chapters { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .65rem 0 1rem; }
+.lecture-chapters a { font-size: .85rem; font-weight: 600; color: var(--primary); text-decoration: none; }
+.lecture-chapters a:hover { text-decoration: underline; }
+
+.visit-counter { margin-top: .5rem; }
+.visit-counter i { color: var(--primary); margin-right: .25rem; }
+.visit-counter strong { color: var(--text-title); font-family: 'JetBrains Mono', monospace; font-weight: 700; margin-left: .2rem; }
+
+/* One more menu item than R1: tighten the menu before it wraps. */
+.nav-brand { white-space: nowrap; }
+.nav-links { gap: 1.05rem; }
+@media (min-width: 961px) and (max-width: 1240px) {
+    .nav-container { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .nav-brand { font-size: 1.05rem; }
+    .nav-links { gap: .85rem; }
+    .nav-links a { font-size: .8rem; }
+}
+@media (min-width: 961px) and (max-width: 1060px) {
+    .nav-brand { font-size: .95rem; }
+    .nav-links { gap: .55rem; }
+    .nav-links a { font-size: .75rem; }
+}
+@media (max-width: 960px) {
+    .scholar-badge { text-align: center; }
+    .lecture-card { grid-template-columns: 1fr; }
+}
